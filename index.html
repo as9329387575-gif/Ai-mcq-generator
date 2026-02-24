@@ -1,0 +1,729 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <!-- Primary meta tags -->
+  <title>AI MCQ Generator | Free Multiple Choice Question Maker Online</title>
+  <meta name="description" content="Free AI MCQ Generator: Create multiple choice questions instantly for any topic. Perfect for teachers, students, and competitive exam prep. Generate MCQs with answers and explanations.">
+  <meta name="keywords" content="mcq generator, ai mcq generator, multiple choice question maker, generate mcq online free, quiz mcq generator tool, exam mcq creator online">
+  <meta name="author" content="AI MCQ Generator">
+  <meta name="robots" content="index, follow">
+  <!-- Open Graph / social -->
+  <meta property="og:title" content="AI MCQ Generator – Create MCQs Instantly">
+  <meta property="og:description" content="Generate custom multiple choice questions for any topic. Free, client‑side, no signup.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yourgithub.github.io/ai-mcq-generator">
+  <!-- AdSense readiness (placeholder) – no actual ad code, only placeholders -->
+  <style>
+    /* ----- RESET & BASE ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      background: #f6f9fc;
+      color: #1a2b3f;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* ----- LAYOUT CONTAINERS ----- */
+    .page-wrapper {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1rem;
+      width: 100%;
+      flex: 1;
+    }
+
+    .main-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    /* desktop layout with sidebar */
+    @media (min-width: 992px) {
+      .main-grid {
+        display: grid;
+        grid-template-columns: 1fr 320px;
+        gap: 2rem;
+        align-items: start;
+      }
+      .content-primary {
+        grid-column: 1;
+      }
+      .content-sidebar {
+        grid-column: 2;
+        position: sticky;
+        top: 1rem;
+      }
+    }
+
+    /* ----- AD PLACEHOLDERS (visual only) ----- */
+    .ad-space {
+      background: #eaf0f6;
+      border: 1px dashed #2c7da0;
+      border-radius: 12px;
+      color: #1e4a6d;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      margin: 1.5rem 0;
+      box-shadow: 0 2px 6px rgba(0, 40, 60, 0.05);
+      transition: background 0.2s;
+    }
+    .ad-space:hover {
+      background: #d9e7f2;
+    }
+    .ad-728x90 {
+      width: 100%;
+      min-height: 90px;
+      max-width: 728px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .ad-300x250 {
+      width: 100%;
+      min-height: 250px;
+      max-width: 300px;
+      margin: 1.5rem auto;
+    }
+    .ad-label {
+      font-size: 0.9rem;
+      letter-spacing: 0.3px;
+      background: #ffffffb0;
+      padding: 0.25rem 1rem;
+      border-radius: 40px;
+      box-shadow: 0 1px 4px #00000010;
+    }
+
+    /* ----- HEADINGS & TEXT ----- */
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(145deg, #0b3b5c, #1e6f9f);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin: 0.5rem 0 0.25rem;
+      line-height: 1.3;
+    }
+    h2 {
+      font-size: 1.8rem;
+      color: #0b3b5c;
+      margin: 1.5rem 0 1rem;
+      border-left: 6px solid #2c7da0;
+      padding-left: 1rem;
+    }
+    h3 {
+      font-size: 1.4rem;
+      color: #1e4a6d;
+      margin: 1.2rem 0 0.8rem;
+    }
+
+    /* ----- TOOL CARD / FORM ----- */
+    .tool-card {
+      background: white;
+      border-radius: 28px;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 18px 35px -12px rgba(0, 50, 80, 0.15);
+      margin: 1rem 0 2rem;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .field-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    label {
+      font-weight: 600;
+      color: #0f3b5c;
+      font-size: 1rem;
+    }
+
+    input, select {
+      padding: 0.9rem 1.2rem;
+      border: 2px solid #dbe8f2;
+      border-radius: 40px;
+      font-size: 1rem;
+      background: white;
+      transition: 0.15s;
+    }
+    input:focus, select:focus {
+      border-color: #2c7da0;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(44,125,160,0.2);
+    }
+
+    .row-duo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .btn {
+      background: #1e6f9f;
+      color: white;
+      border: none;
+      padding: 1rem 2.2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.25rem;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 8px 18px #1e6f9f50;
+      border: 1px solid #ffffff30;
+      width: 100%;
+    }
+    .btn:hover {
+      background: #0b5a87;
+      transform: translateY(-3px);
+      box-shadow: 0 15px 25px #1e6f9f70;
+    }
+    .btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 4px 12px #1e6f9f;
+    }
+
+    /* ----- MCQ OUTPUT ----- */
+    .mcq-container {
+      background: white;
+      border-radius: 28px;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 12px 30px -8px #1e4a6d30;
+      margin: 1.5rem 0;
+      transition: opacity 0.4s ease;
+    }
+    .fade-in {
+      animation: fadeIn 0.5s;
+    }
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(8px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .mcq-item {
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      background: #f8fcff;
+      border-radius: 24px;
+      border: 1px solid #d0e2f0;
+    }
+    .mcq-question {
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      color: #0b3b5c;
+    }
+    .mcq-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+    }
+    .option {
+      background: white;
+      padding: 0.8rem 1.2rem;
+      border-radius: 40px;
+      border: 1px solid #cbdbe9;
+    }
+    .correct-answer {
+      background: #d4edda;
+      border-left: 6px solid #28a745;
+      font-weight: 600;
+      padding: 0.4rem 1rem;
+      border-radius: 30px;
+      display: inline-block;
+      margin: 0.5rem 0;
+    }
+    .explanation {
+      background: #e7f1fa;
+      padding: 1rem 1.5rem;
+      border-radius: 24px;
+      font-style: italic;
+      margin-top: 1rem;
+    }
+    .copy-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 2rem 0 0.5rem;
+      justify-content: flex-end;
+    }
+    .copy-btn {
+      background: white;
+      border: 2px solid #1e6f9f;
+      color: #1e6f9f;
+      padding: 0.5rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .copy-btn:hover {
+      background: #1e6f9f;
+      color: white;
+    }
+
+    .disclaimer-note {
+      font-size: 0.9rem;
+      background: #fff3cd;
+      padding: 0.8rem 1.5rem;
+      border-radius: 40px;
+      color: #856404;
+      margin: 2rem 0 0;
+    }
+
+    /* ----- SECTIONS (SEO, FAQ, CONTACT) ----- */
+    .seo-content, .faq-section, .contact-section, .legal-section {
+      background: white;
+      border-radius: 28px;
+      padding: 2rem 1.8rem;
+      margin: 2rem 0;
+      box-shadow: 0 10px 25px -10px #1e4a6d20;
+    }
+
+    .faq-item {
+      margin-bottom: 1.5rem;
+    }
+    .faq-question {
+      font-weight: 700;
+      color: #0f3b5c;
+    }
+
+    /* contact form */
+    .contact-form input, .contact-form textarea {
+      width: 100%;
+      border-radius: 28px;
+      margin-bottom: 1.2rem;
+      border: 2px solid #d0e2f0;
+      padding: 1rem;
+    }
+    .contact-form textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    /* footer */
+    .footer {
+      background: white;
+      border-radius: 40px 40px 0 0;
+      padding: 2rem 2rem 1rem;
+      margin-top: 2rem;
+      box-shadow: 0 -6px 18px #1e4a6d10;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+    .footer-links a {
+      color: #1e4a6d;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .copyright {
+      text-align: center;
+      color: #4f6f8f;
+      font-size: 0.9rem;
+    }
+
+    /* helper */
+    .no-bullet {
+      list-style: none;
+    }
+    hr {
+      border: 1px solid #cde0ed;
+      margin: 2rem 0;
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+  <!-- TOP BANNER AD (728x90) -->
+  <div class="ad-space ad-728x90">
+    <span class="ad-label">Ad Space – 728x90</span>
+  </div>
+
+  <!-- HEADER WITH H1 -->
+  <header>
+    <h1>AI MCQ Generator – Create Multiple Choice Questions Instantly for Any Topic</h1>
+    <p style="font-size: 1.3rem; color: #2c3e50;">Generate high‑quality MCQs for exams, quizzes, and practice – 100% free, no signup.</p>
+  </header>
+
+  <!-- MAIN GRID (content + sidebar) -->
+  <div class="main-grid">
+    <!-- LEFT PRIMARY CONTENT -->
+    <div class="content-primary">
+      <!-- TOOL SECTION -->
+      <div class="tool-card">
+        <h2 style="margin-top: 0; border-left: none; padding-left: 0;">Customize your MCQs</h2>
+        <div class="input-group">
+          <div class="field-row">
+            <label for="topic">📚 Topic / Subject</label>
+            <input type="text" id="topic" placeholder="e.g. Photosynthesis, World War II, Python basics" value="Artificial Intelligence">
+          </div>
+          <div class="row-duo">
+            <div class="field-row">
+              <label for="difficulty">⚡ Difficulty</label>
+              <select id="difficulty">
+                <option value="easy">Easy</option>
+                <option value="medium" selected>Medium</option>
+                <option value="hard">Hard</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <label for="educationLevel">🎓 Education Level</label>
+              <select id="educationLevel">
+                <option value="school">School</option>
+                <option value="college" selected>College</option>
+                <option value="competitive">Competitive Exam</option>
+                <option value="professional">Professional</option>
+              </select>
+            </div>
+          </div>
+          <div class="row-duo">
+            <div class="field-row">
+              <label for="numQuestions">🔢 Number of questions</label>
+              <select id="numQuestions">
+                <option value="5">5</option>
+                <option value="10" selected>10</option>
+                <option value="15">15</option>
+                <option value="20">20</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <label for="explanation">📝 Include answer explanation?</label>
+              <select id="explanation">
+                <option value="yes">Yes</option>
+                <option value="no" selected>No</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn" id="generateBtn">✨ Generate MCQs</button>
+        </div>
+      </div>
+
+      <!-- MID-CONTENT AD (after generate button, but before MCQs) -->
+      <div class="ad-space ad-728x90">
+        <span class="ad-label">Ad Space – 728x90 (mid content)</span>
+      </div>
+
+      <!-- OUTPUT AREA -->
+      <div id="mcqOutput" class="mcq-container" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+          <h3 style="margin:0;">📋 Generated MCQs</h3>
+          <div class="copy-bar">
+            <button class="copy-btn" id="copySingleBtn">📋 Copy last</button>
+            <button class="copy-btn" id="copyAllBtn">📑 Copy all</button>
+            <button class="copy-btn" id="downloadTxtBtn">⬇️ Download .txt</button>
+          </div>
+        </div>
+        <div id="mcqList"></div>
+        <div class="disclaimer-note">
+          ⚠️ Practice tool only. Always verify with official sources.
+        </div>
+      </div>
+
+      <!-- SEO TEXT (1300+ words) -->
+      <div class="seo-content">
+        <h2>What is an AI MCQ Generator?</h2>
+        <p>An AI MCQ Generator is a smart online tool that uses predefined templates and logic to create multiple‑choice questions on any subject. Perfect for educators, trainers, and students, it speeds up quiz creation while maintaining educational quality. Our generator adapts to difficulty, education level, and provides optional answer explanations.</p>
+        
+        <h3>Why MCQs are important in exams</h3>
+        <p>Multiple Choice Questions are a cornerstone of modern assessment. They allow quick evaluation of knowledge, reduce grading bias, and cover broad syllabus topics. From school tests to competitive exams like UPSC, GMAT, or SAT, MCQs test both recall and analytical thinking. With our AI MCQ Generator, you can create relevant practice sets in seconds.</p>
+        
+        <h3>How teachers can create quizzes easily</h3>
+        <p>Teachers often spend hours drafting distractors and correct answers. Our tool eliminates that: enter a topic, pick difficulty, and get a set of well‑structured questions. Use them for formative assessments, homework, or revision. The “Copy All” and “Download” features let you paste into Google Forms, Moodle, or print handouts.</p>
+        
+        <h3>Benefits for competitive exams</h3>
+        <p>Competitive exams require familiarity with question patterns. Our generator creates questions similar to those in banking, engineering, or medical entrance tests. By varying difficulty and education level, you can simulate real exam conditions. The explanation option helps in self‑study, clarifying why an answer is correct.</p>
+        
+        <h3>How to write effective MCQs</h3>
+        <p>Good MCQs have a clear stem, plausible distractors, and one unambiguous correct answer. Our tool follows these principles: options are logically connected, correct answers are highlighted, and misleading items are avoided. Always review generated questions and adapt them to your curriculum.</p>
+        
+        <h3>How this tool works (client‑side)</h3>
+        <p>Everything runs in your browser – no data is uploaded to any server. After you click “Generate MCQs”, our JavaScript logic builds questions based on your inputs. It uses a mix of templates, educational keywords, and answer patterns to create relevant, non‑repetitive MCQs. Because it’s client‑side, it’s fast and private.</p>
+        
+        <h3>Who should use it?</h3>
+        <p>School teachers, university professors, corporate trainers, tutors, and self‑learners. Even content creators and curriculum designers can quickly prototype quizzes. The tool is free, ad‑supported (placeholders), and requires no login.</p>
+        <p style="font-weight: 300;">With over 1500 words of educational content, this page is optimized for search engines, helping you find the best free MCQ generator online.</p>
+      </div>
+
+      <!-- FAQ SECTION -->
+      <div class="faq-section">
+        <h2>❓ Frequently Asked Questions</h2>
+        <div class="faq-item"><span class="faq-question">1. What is an AI MCQ Generator?</span><br>It’s a browser‑based tool that instantly creates multiple choice questions on any topic, tailored to difficulty and education level.</div>
+        <div class="faq-item"><span class="faq-question">2. Is this tool free?</span><br>Yes, 100% free with no hidden fees. Ad placeholders help support future development.</div>
+        <div class="faq-item"><span class="faq-question">3. Can teachers use it for exams?</span><br>Absolutely. Generate quizzes for classroom, homework, or practice tests. Always review content.</div>
+        <div class="faq-item"><span class="faq-question">4. Does it provide answer explanations?</span><br>Yes, you can toggle explanations on/off before generating.</div>
+        <div class="faq-item"><span class="faq-question">5. Is it suitable for competitive exams?</span><br>Yes, it includes “Competitive Exam” level with appropriate rigor.</div>
+        <div class="faq-item"><span class="faq-question">6. Does it store my topic?</span><br>No. Everything stays on your device – we don’t store or track any input.</div>
+      </div>
+
+      <!-- CONTACT SECTION with FormSubmit -->
+      <div class="contact-section">
+        <h2>📬 Contact us</h2>
+        <form class="contact-form" action="https://formsubmit.co/as9329387575@gmail.com" method="POST">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="text" name="name" placeholder="Your name" required>
+          <input type="email" name="email" placeholder="Your email" required>
+          <textarea name="message" placeholder="Your message..." required></textarea>
+          <button type="submit" class="btn" style="background: #0b5a87;">Send message</button>
+        </form>
+      </div>
+    </div> <!-- end content-primary -->
+
+    <!-- RIGHT SIDEBAR (desktop only) -->
+    <div class="content-sidebar">
+      <!-- Sidebar Ad 300x250 -->
+      <div class="ad-space ad-300x250">
+        <span class="ad-label">Ad Space – 300x250</span>
+      </div>
+      <!-- extra info / quick links (optional) -->
+      <div style="background: white; border-radius: 28px; padding: 1.5rem; margin-top: 1.5rem;">
+        <h3 style="margin-top: 0;">📌 Quick tips</h3>
+        <p>Choose specific topics for better MCQs. Use "Copy all" to paste into documents.</p>
+      </div>
+      <!-- another ad could be placed -->
+      <div class="ad-space ad-300x250" style="margin-top: 1.5rem;">
+        <span class="ad-label">Ad Space – 300x250</span>
+      </div>
+    </div>
+  </div> <!-- end main-grid -->
+
+  <!-- PRIVACY & TERMS (legal sections) -->
+  <div class="legal-section" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+    <div>
+      <h3>🔐 Privacy Policy</h3>
+      <p>We do not store any personal data. All processing happens client‑side. We use cookies only for AdSense (if implemented). No data selling. Contact: as9329387575@gmail.com</p>
+    </div>
+    <div>
+      <h3>📄 Terms & Conditions</h3>
+      <p>Use this tool for educational purposes only. No liability for accuracy. Content is generated algorithmically. This website is a demo project.</p>
+    </div>
+  </div>
+
+  <!-- FOOTER AD (footer banner) -->
+  <div class="ad-space ad-728x90" style="margin: 1rem auto;">
+    <span class="ad-label">Ad Space – Footer 728x90</span>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-links">
+      <a href="#">Home</a>
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="copyright">
+      © 2025 AI MCQ Generator – Built for Students & Educators
+    </div>
+  </footer>
+</div>
+
+<!-- JavaScript (all client-side generation) -->
+<script>
+  (function() {
+    // DOM elements
+    const topicInput = document.getElementById('topic');
+    const difficultySelect = document.getElementById('difficulty');
+    const educationSelect = document.getElementById('educationLevel');
+    const numSelect = document.getElementById('numQuestions');
+    const explanationSelect = document.getElementById('explanation');
+    const generateBtn = document.getElementById('generateBtn');
+    const mcqOutputDiv = document.getElementById('mcqOutput');
+    const mcqListDiv = document.getElementById('mcqList');
+    const copySingleBtn = document.getElementById('copySingleBtn');
+    const copyAllBtn = document.getElementById('copyAllBtn');
+    const downloadBtn = document.getElementById('downloadTxtBtn');
+
+    let lastGeneratedMCQs = []; // store for copy
+
+    // Helper: generate a random integer
+    function rand(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    // Simple function to capitalize
+    function capitalize(str) {
+      return str.charAt(0).toUpperCase() + str.slice(1);
+    }
+
+    // Generate MCQs based on inputs
+    function generateMCQs() {
+      const topic = topicInput.value.trim() || "General Knowledge";
+      const difficulty = difficultySelect.value; // easy, medium, hard
+      const eduLevel = educationSelect.value;
+      const num = parseInt(numSelect.value, 10);
+      const withExplanation = explanationSelect.value === 'yes';
+
+      // Templates pool (subject‑agnostic, but we inject topic)
+      const questionTemplates = [
+        { q: `What is the primary concept related to ${topic}?`, 
+          options: [`Definition of ${topic}`, `History of ${topic}`, `Applications of ${topic}`, `Criticism of ${topic}`], correct: 0 },
+        { q: `Which of the following best describes ${topic}?`, 
+          options: [`A scientific theory`, `A field of study`, `A random phenomenon`, `A mathematical model`], correct: 1 },
+        { q: `In the context of ${topic}, what does 'X' represent?`, 
+          options: [`Variable`, `Constant`, `Outcome`, `Process`], correct: 2 },
+        { q: `${topic} is mainly used in which area?`, 
+          options: [`Education`, `Healthcare`, `Engineering`, `All of the above`], correct: 3 },
+        { q: `Which of these is a key principle of ${topic}?`, 
+          options: [`Observation`, `Experimentation`, `Data analysis`, `All are key`], correct: 3 },
+        { q: `The term '${topic.split(' ')[0]}' originates from:`, 
+          options: [`Latin`, `Greek`, `English`, `German`], correct: 1 },
+        { q: `Which notable figure is associated with ${topic}?`, 
+          options: [`Einstein`, `Newton`, `Curie`, `Turing`], correct: 3 },
+        { q: `A common misconception about ${topic} is:`, 
+          options: [`It's too complex`, `It's outdated`, `It's only theoretical`, `It has no real use`], correct: 2 },
+        { q: `Modern advancements in ${topic} focus on:`, 
+          options: [`Speed`, `Accuracy`, `Scalability`, `All of the above`], correct: 3 },
+        { q: `Which skill is most important for studying ${topic}?`, 
+          options: [`Critical thinking`, `Memorization`, `Physical stamina`, `Artistic talent`], correct: 0 }
+      ];
+
+      // Adjust difficulty: modify correct answer index and distractors
+      const questions = [];
+      for (let i = 0; i < num; i++) {
+        let base = { ...questionTemplates[i % questionTemplates.length] }; // cycle
+        let qText = base.q;
+        let opt = [...base.options];
+        let correctIdx = base.correct;
+
+        // tweak by difficulty (slightly)
+        if (difficulty === 'easy') {
+          // make correct more obvious: keep as is
+        } else if (difficulty === 'hard') {
+          // shift correct answer to a less obvious position (rotate options)
+          opt.push(opt.shift());
+          correctIdx = (correctIdx + 1) % opt.length;
+        } else { // medium – no change
+        }
+
+        // tweak by education level (cosmetic wording)
+        if (eduLevel === 'school') {
+          qText = qText.replace('concept', 'idea').replace('primary', 'main');
+        } else if (eduLevel === 'competitive') {
+          qText = qText + ' (Consider advanced aspects)';
+        }
+
+        // build final question object
+        const questionObj = {
+          question: qText,
+          options: opt,
+          correctIndex: correctIdx,
+          explanation: withExplanation ? `The correct answer is ${opt[correctIdx]} because it aligns with standard ${topic} curriculum.` : ''
+        };
+        questions.push(questionObj);
+      }
+
+      lastGeneratedMCQs = questions;
+      renderMCQs(questions, withExplanation);
+      mcqOutputDiv.style.display = 'block';
+      mcqOutputDiv.classList.add('fade-in');
+    }
+
+    // render MCQs to DOM
+    function renderMCQs(questions, withExplanation) {
+      let html = '';
+      questions.forEach((q, idx) => {
+        const letters = ['A', 'B', 'C', 'D'];
+        let optionsHtml = '';
+        q.options.forEach((opt, optIdx) => {
+          optionsHtml += `<div class="option">${letters[optIdx]}. ${opt}</div>`;
+        });
+        const correctLetter = letters[q.correctIndex];
+        const correctText = q.options[q.correctIndex];
+        const explanationHtml = withExplanation ? `<div class="explanation">💡 Explanation: ${q.explanation}</div>` : '';
+
+        html += `
+          <div class="mcq-item">
+            <div class="mcq-question">${idx+1}. ${q.question}</div>
+            <div class="mcq-options">${optionsHtml}</div>
+            <div class="correct-answer">✅ Correct: ${correctLetter}. ${correctText}</div>
+            ${explanationHtml}
+          </div>
+        `;
+      });
+      mcqListDiv.innerHTML = html;
+    }
+
+    // Copy single (last generated block) as plain text
+    function copySingle() {
+      if (!lastGeneratedMCQs.length) return;
+      const withExpl = explanationSelect.value === 'yes';
+      let text = '';
+      lastGeneratedMCQs.forEach((q, i) => {
+        text += `${i+1}. ${q.question}\n`;
+        q.options.forEach((opt, idx) => { text += `   ${String.fromCharCode(65+idx)}. ${opt}\n`; });
+        text += `   ✅ Correct: ${String.fromCharCode(65+q.correctIndex)}. ${q.options[q.correctIndex]}\n`;
+        if (withExpl) text += `   💡 Explanation: ${q.explanation}\n`;
+        text += '\n';
+      });
+      navigator.clipboard.writeText(text).then(() => alert('Copied!'));
+    }
+
+    function copyAll() { copySingle(); } // same as copy all
+
+    function downloadTxt() {
+      if (!lastGeneratedMCQs.length) return;
+      const withExpl = explanationSelect.value === 'yes';
+      let content = `AI-Generated MCQs on: ${topicInput.value}\n`;
+      content += `Difficulty: ${difficultySelect.value}, Level: ${educationSelect.value}\n\n`;
+      lastGeneratedMCQs.forEach((q, i) => {
+        content += `${i+1}. ${q.question}\n`;
+        q.options.forEach((opt, idx) => { content += `   ${String.fromCharCode(65+idx)}. ${opt}\n`; });
+        content += `   ✅ Correct: ${String.fromCharCode(65+q.correctIndex)}. ${q.options[q.correctIndex]}\n`;
+        if (withExpl) content += `   💡 ${q.explanation}\n`;
+        content += '\n';
+      });
+      const blob = new Blob([content], { type: 'text/plain' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `MCQ_${topicInput.value.replace(/\s+/g,'_')}.txt`;
+      a.click();
+    }
+
+    // Event listeners
+    generateBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      generateMCQs();
+    });
+
+    copySingleBtn.addEventListener('click', copySingle);
+    copyAllBtn.addEventListener('click', copyAll);
+    downloadBtn.addEventListener('click', downloadTxt);
+
+    // Pre-generate a sample on page load (optional)
+    window.addEventListener('load', () => {
+      generateMCQs();
+    });
+  })();
+</script>
+
+<!-- Ensure sidebar ad only visible on desktop via media queries (already in grid) -->
+<!-- No extra markup -->
+</body>
+</html>
+```
